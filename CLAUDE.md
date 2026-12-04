@@ -64,16 +64,16 @@ The grid is driven by four tokens declared in `fonts.css` and overridden in `sty
 
 | Token | Desktop | Phone |
 |---|---|---|
-| `--grid-template` | Shared count of 6–13 equal columns | `repeat(4, 1fr) 40px` |
+| `--grid-template` | Shared count of 6–13 equal columns | `repeat(4, minmax(0, 1fr))` |
 | `--gutter` | `var(--grid-unit)` | `20px` |
-| `--content-pad-right` | `calc(var(--grid-unit) * 3)` | `60px` |
-| `--accent-col` / `--last-col` | Last two shared columns | `5 / 6` |
+| `--content-pad-right` | `calc(var(--grid-unit) * 3)` | `20px` |
+| `--accent-col` / `--last-col` | Last two shared columns | `4 / 5` |
 
-So the phone layout is four fluid columns plus a 40px accent rail welded to the right edge; content always stops short of the rail (`--content-pad-right` clears it). `SectionRail` lives in that rail as the phone navigation — one marker per section, `mix-blend-mode: difference` so it reads over both the black and bone rail, doubling as a progress indicator. The desktop header uses the three columns before the final gutter; `Navbar` drops these buttons below the phone breakpoint.
+Phones use four equal columns with symmetric 20px content gutters. The header's Menu button opens `MobileMenu`, a native fullscreen dialog with bottom-aligned ghost section buttons and an outlined X close action. It uses the existing GSAP button entrance, skips motion for keyboard opening and reduced-motion preferences, cycles focus within the menu, and restores focus on close. The `sitemenuchange` event pauses Lenis and suspends section gestures while the modal is open. Selecting a section closes the modal before navigating. Desktop retains the three header links and project index.
 
 Breakpoint state comes from `useMediaQuery.ts` (`useIsMobile` / `useIsTouch` / `useIsShort` / `useGridSpec`), read synchronously on first render so a phone never paints a desktop frame first. **`Grid`'s column count must track `--grid-template`** — it renders one child per column, and surplus children would wrap onto implicit rows.
 
-Sections that restructure on small screens: `About` (portrait becomes a top band), `Projects` (metadata stacks above case content in one continuous vertical flow, with project pagination on the right), `Services` (the two radars become one switchable chart), and `Footer` (contact and mark stack vertically). Project content lives in `sections/projectData.ts`. SectionRail yields its mobile rail to the project index while Work is active.
+Sections that restructure on small screens: `About` (portrait becomes an inset top band), `Projects` (image and case content share the same gutters in one continuous vertical flow, without pagination or a side shortcut), `Services` (the two radars become one switchable chart), and `Footer` (contact and mark stack vertically). Project content lives in `sections/projectData.ts`. Mobile has no lateral section or project rail.
 
 Two traps worth knowing:
 
@@ -104,7 +104,7 @@ Reusable animation primitives in `src/app/components/`: `DotTitle` (line-by-line
 
 ### Styles
 
-Typography is centralized in `src/styles/fonts.css`: display/heading/subheading/lead/body/detail/label/button/contact tokens. Body copy is 16–18px, detail text 14–16px, labels 12–13px, and all text actions 16px with a 48px minimum target. Use these tokens instead of section-specific small font sizes. Project text always sits on the dark site surface rather than on imagery. Only the top edge fades on mobile, and the About shortcut occupies the right rail. Chart labels use the same reading scale and clamp to measured SVG bounds.
+Typography is centralized in `src/styles/fonts.css`: display/heading/subheading/lead/body/detail/label/button/contact tokens. Body copy is 16–18px, detail text 14–16px, labels 12–13px, and all text actions 16px with a 48px minimum target. Use these tokens instead of section-specific small font sizes. Project text always sits on the dark site surface rather than on imagery. Only the top edge fades on mobile; header navigation replaces the lateral controls. Chart labels use the same reading scale and clamp to measured SVG bounds.
 
 `src/styles/index.css` imports, in order: `fonts.css` (fonts, `.site-grid` utilities, keyframes, Lenis CSS), `tailwind.css` (Tailwind v4 CSS-first config — `@import 'tailwindcss' source(none)` plus an explicit `@source`; there is no `tailwind.config.js`), and `theme.css` (shadcn design tokens carried over from the Figma export; largely unused by the current design, which hardcodes `#121316` ink / `#fafafa` surface). Root `default_shadcn_theme.css` is a reference dump, not imported.
 

@@ -36,7 +36,7 @@ export function About() {
   return (
     <section ref={sec} id="about" data-snap className="relative h-screen w-full overflow-hidden text-[#fafafa]">
       {mobile ? (
-        <div className="about-portrait pointer-events-none absolute left-0 top-0 z-[3] overflow-hidden" style={{ height: "var(--about-portrait-height, 38dvh)", right: 40 }}>
+        <div className="about-portrait pointer-events-none absolute top-0 z-[3] overflow-hidden" style={{ height: "var(--about-portrait-height, 38dvh)", left: "var(--gutter)", right: "var(--gutter)" }}>
           <img src={Images.aboutPortrait} alt="Giovany Cruz" decoding="async" {...{ fetchpriority: "low" }} className="h-full w-full object-cover" style={{ objectPosition: "50% 16%" }} ref={imgRef} />
         </div>
       ) : (

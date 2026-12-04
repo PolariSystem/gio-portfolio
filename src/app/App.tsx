@@ -4,11 +4,10 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Cursor } from "./components/Cursor";
 import { Navbar } from "./components/Navbar";
-import { SectionRail } from "./components/SectionRail";
 import { Preloader } from "./components/Preloader";
 import { Hero } from "./components/sections/Hero";
 import { Grid } from "./components/Grid";
-import { canScrollWithin, isInteractiveTarget } from "./components/navigation";
+import { canScrollWithin, isInteractiveTarget, MENU_STATE_EVENT } from "./components/navigation";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -119,6 +118,18 @@ export default function App() {
     document.body.style.overscrollBehavior = "none";
 
     let cooldown = false;
+    let menuOpen = false;
+    const onMenuChange = (event: Event) => {
+      menuOpen = (event as CustomEvent<boolean>).detail;
+      accum = 0;
+      if (menuOpen) lenis.stop();
+      else {
+        lenis.start();
+        const active = getSnaps()[currentIdx];
+        // Opening the menu may have interrupted a section transition.
+        if (active) lenis.scrollTo(active.offsetTop, { immediate: true, force: true });
+      }
+    };
     let currentIdx = 0;
     (window as any).__currentSnapIdx = 0;
 
@@ -173,7 +184,7 @@ export default function App() {
         snaps[idx].focus({ preventScroll: true });
       }
       (window as any).__currentSnapIdx = idx;
-      // The phone section rail listens for this to track where you are.
+      // Navigation can observe the active section without owning its state.
       window.dispatchEvent(new CustomEvent("snapchange", { detail: idx }));
       cooldown = true;
       accum = 0;
@@ -196,6 +207,7 @@ export default function App() {
     const THRESHOLD = 40;
 
     const onWheel = (e: WheelEvent) => {
+      if (menuOpen) return;
       const sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY);
       if (e.ctrlKey || e.metaKey || (!sideways && canScrollWithin(e.target, e.deltaY))) return;
       e.preventDefault();
@@ -226,12 +238,14 @@ export default function App() {
     let touchLastY = 0;
     let touchConsumedHorizontal = false;
     const onTouchStart = (e: TouchEvent) => {
+      if (menuOpen) return;
       if (e.touches.length !== 1) return;
       touchStartY = touchLastY = e.touches[0].clientY;
       touchStartX = touchLastX = e.touches[0].clientX;
       touchConsumedHorizontal = false;
     };
     const onTouchMove = (e: TouchEvent) => {
+      if (menuOpen) return;
       if (e.touches.length !== 1) return;
       const dy = touchStartY - e.touches[0].clientY;
       const dx = touchStartX - e.touches[0].clientX;
@@ -256,6 +270,7 @@ export default function App() {
     };
 
     const onKey = (e: KeyboardEvent) => {
+      if (menuOpen) return;
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || isInteractiveTarget(e.target)) return;
       const map: Record<string, number> = {
         ArrowDown: 1,
@@ -335,6 +350,7 @@ export default function App() {
       passive: false,
     });
     window.addEventListener("keydown", onKey);
+    window.addEventListener(MENU_STATE_EVENT, onMenuChange);
     window.addEventListener("resize", onResize);
     window.addEventListener("scroll", onNativeScroll, { passive: true });
 
@@ -350,6 +366,7 @@ export default function App() {
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener(MENU_STATE_EVENT, onMenuChange);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", onNativeScroll);
       window.clearTimeout(decayTimer);
@@ -376,7 +393,6 @@ export default function App() {
       <Preloader ready={bootReady} onReveal={onReveal} />
       <Cursor />
       <Navbar start={revealed} />
-      {revealed && <SectionRail />}
       <Hero start={revealed} />
       <Suspense fallback={<SnapFallback />}>
         <Projects />

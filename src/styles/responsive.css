@@ -7,14 +7,13 @@
 
 @media (max-width: 767px) {
   :root {
-    /* Four fluid columns plus a 40px accent rail welded to the right edge.
-       The rail carries the section navigation, so the content always stops
-       short of it. */
-    --grid-template: repeat(4, 1fr) 40px;
+    /* Four equal columns; navigation no longer reserves a lateral rail. */
+    --grid-template: repeat(4, minmax(0, 1fr));
+    --grid-unit: calc(100vw / 4);
     --gutter: 20px;
-    --content-pad-right: 60px;
-    --accent-col: 5 / 6;
-    --last-col: 5 / 6;
+    --content-pad-right: var(--gutter);
+    --accent-col: 4 / 5;
+    --last-col: 4 / 5;
 
     --about-portrait-height: 38dvh;
   }
@@ -37,7 +36,7 @@
     height: 100dvh;
   }
   .preloader-content {
-    padding-right: 40px;
+    padding-right: var(--gutter);
   }
 }
 
@@ -62,6 +61,15 @@ a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible {
 .hero-actions { display: grid; align-items: center; width: 100%; row-gap: 8px; }
 .hero-action { display: block; min-width: 0; }
 .hero-action .action-link-label { white-space: nowrap; }
+.mobile-menu-trigger { grid-column: 3 / -1; display: flex; justify-content: flex-end; padding-right: var(--gutter); }
+.mobile-menu { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; border: 0; padding: 0; background: var(--site-surface); color: var(--site-ink); overflow-y: auto; overscroll-behavior: contain; }
+.mobile-menu::backdrop { background: var(--site-surface); }
+.mobile-menu-content { position: relative; z-index: 1; display: flex; flex-direction: column; min-height: 100%; padding: 24px var(--gutter) max(20px, env(safe-area-inset-bottom)); }
+.mobile-menu-brand { width: 48px; }
+.mobile-menu-options { display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 48px; }
+.mobile-menu .mobile-menu-action { display: flex; align-items: center; justify-content: center; width: 100%; min-height: var(--control-height); }
+.mobile-menu-close { margin-top: 16px; }
+.mobile-menu-close [data-action-label] { display: flex; align-items: center; justify-content: center; }
 .grid-pulse { top: -18%; animation: grid-pulse-travel var(--pulse-duration) linear var(--pulse-delay) infinite; }
 @keyframes grid-pulse-travel { to { transform: translateY(655.556%); } }
 @media (prefers-reduced-motion: reduce) {
@@ -120,19 +128,18 @@ a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible {
   .work-details { max-width: 65ch; }
 }
 @media (max-width: 767px) {
-  .work-kicker { top: 96px; right: 60px; }
+  .work-kicker { top: 96px; right: var(--gutter); }
   .work-kicker > span { display: none; }
   .work-scroll { mask-image: linear-gradient(to bottom, transparent 0 120px, #000 144px); }
-  .work-project { min-height: 100%; padding: 152px 60px 96px 20px; }
+  .work-project { min-height: 100%; padding: 152px var(--gutter) 72px; }
   .work-title { font-size: clamp(2.5rem, 11vw, 3.5rem); }
   .work-discipline { margin-top: 12px; }
   .work-visual { margin-bottom: 28px; }
-  .work-visual { width: calc(100% + var(--gutter) + 20px); margin-left: calc(-1 * var(--gutter)); }
   .work-meta { margin-bottom: 28px; }
   .work-link { width: 100%; }
-  .work-pagination { right: 0; }
+  .work-pagination { display: none; }
   .work-count { font-size: var(--text-label); margin-bottom: 12px; }
-  .work-about { left: auto; right: 0; bottom: 16px; justify-content: center; width: 44px; padding: 12px 0; writing-mode: vertical-rl; }
+  .work-about { display: none; }
 }
 @media (max-height: 560px) {
   .work-project { padding-top: 136px; padding-bottom: 96px; }

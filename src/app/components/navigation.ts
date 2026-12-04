@@ -1,3 +1,5 @@
+export const MENU_STATE_EVENT = "sitemenuchange";
+
 /** Resolve the destination from the DOM so changing section order stays safe. */
 export function goToSection(id: string) {
   const snaps = Array.from(document.querySelectorAll<HTMLElement>("[data-snap]"));

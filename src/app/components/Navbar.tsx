@@ -1,9 +1,10 @@
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ActionButton } from "./ActionButton";
 import { BrandMark } from "./BrandMark";
 import { useGridSpec } from "./useMediaQuery";
 import { goToSection } from "./navigation";
+import { MobileMenu } from "./MobileMenu";
 
 type Props = {
   /** Held false while the preloader is up so the drop-in plays on reveal. */
@@ -12,9 +13,11 @@ type Props = {
 
 export function Navbar({ start = true }: Props) {
   const ref = useRef<HTMLDivElement>(null);
-  // The buttons occupy the three columns before the final gutter. SectionRail
-  // carries navigation on phones, where the header keeps only the mark.
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [animateMenu, setAnimateMenu] = useState(true);
+  // Desktop buttons follow the shared grid; phones open a bottom-aligned menu.
   const { mobile, cols, setMinimum } = useGridSpec();
+  useEffect(() => { if (!mobile) setMenuOpen(false); }, [mobile]);
   useLayoutEffect(() => {
     if (mobile || !ref.current) return;
     const buttons = Array.from(ref.current.querySelectorAll<HTMLElement>("[data-nav-button]"));
@@ -36,6 +39,7 @@ export function Navbar({ start = true }: Props) {
   }, [start]);
 
   return (
+    <>
     <div
       ref={ref}
       className="fixed left-0 top-0 z-50 site-grid h-20 items-center"
@@ -44,13 +48,27 @@ export function Navbar({ start = true }: Props) {
       {/* Logo in first col area */}
       <button
         className="flex items-center cursor-pointer bg-none border-none p-0"
-        style={{ gridColumn: `span ${mobile ? 4 : Math.min(3, cols - 4)}`, paddingLeft: "var(--gutter)", color: "inherit" }}
+        style={{ gridColumn: mobile ? "1 / 3" : `span ${Math.min(3, cols - 4)}`, paddingLeft: "var(--gutter)", color: "inherit" }}
         onClick={() => goToSection("hero")}
         type="button"
         aria-label="Go to home"
       >
         <BrandMark />
       </button>
+
+      {mobile && (
+        <div className="mobile-menu-trigger">
+          <ActionButton tone="light" size="nav" type="button" aria-haspopup="dialog"
+            aria-expanded={menuOpen} aria-controls="mobile-navigation"
+            onClick={(event) => {
+              event.currentTarget.focus({ preventScroll: true });
+              setAnimateMenu(event.detail > 0);
+              setMenuOpen(true);
+            }}>
+            Menu
+          </ActionButton>
+        </div>
+      )}
 
       {!mobile && (
         <>
@@ -69,5 +87,7 @@ export function Navbar({ start = true }: Props) {
         </>
       )}
     </div>
+    {mobile && menuOpen && <MobileMenu animate={animateMenu} onClose={() => setMenuOpen(false)} />}
+    </>
   );
 }

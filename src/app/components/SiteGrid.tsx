@@ -13,7 +13,7 @@ export function SiteGridProvider({ children }: { children: ReactNode }) {
   const [minimum, setMinimum] = useState(112);
   const [mobile, setMobile] = useState(() => window.matchMedia("(max-width: 767px)").matches);
   const desktopCols = Math.max(6, Math.min(13, Math.floor(width / minimum)));
-  const cols = mobile ? 5 : desktopCols;
+  const cols = mobile ? 4 : desktopCols;
 
   useLayoutEffect(() => {
     const sync = () => {
@@ -45,7 +45,7 @@ export function SiteGridProvider({ children }: { children: ReactNode }) {
     return () => { for (const name of Object.keys(values)) root.style.removeProperty(name); };
   }, [desktopCols, width]);
 
-  const value = useMemo(() => ({ cols, accentIndex: mobile ? 4 : cols - 2, mobile, setMinimum }), [cols, mobile]);
+  const value = useMemo(() => ({ cols, accentIndex: mobile ? 3 : cols - 2, mobile, setMinimum }), [cols, mobile]);
   return <GridContext.Provider value={value}>{children}</GridContext.Provider>;
 }
 
