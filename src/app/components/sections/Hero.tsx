@@ -155,16 +155,6 @@ export function Hero({ start = true }: Props) {
                 </ActionButton>
               </span>
               <span data-hero-action className="hero-action" style={{ opacity: 0, visibility: "hidden", transform: "translateY(20px)" }}>
-                <ActionButton
-                  tone="light"
-                  size={mobile ? "nav" : "cta"}
-                  style={{ minHeight: mobile ? "var(--control-height)" : "calc(var(--control-height) + 8px)", width: "100%", padding: mobile ? "10px 20px" : "16px 20px" }}
-                  onClick={() => goToSection("footer")}
-                >
-                  let's talk.
-                </ActionButton>
-              </span>
-              <span data-hero-action className="hero-action" style={{ opacity: 0, visibility: "hidden", transform: "translateY(20px)" }}>
                 <ActionLink
                   href={RESUME_HREF}
                   download={RESUME_FILENAME}
@@ -174,6 +164,16 @@ export function Hero({ start = true }: Props) {
                 >
                   Download CV (EN)
                 </ActionLink>
+              </span>
+              <span data-hero-action className="hero-action" style={{ opacity: 0, visibility: "hidden", transform: "translateY(20px)" }}>
+                <ActionButton
+                  tone="light"
+                  size={mobile ? "nav" : "cta"}
+                  style={{ minHeight: mobile ? "var(--control-height)" : "calc(var(--control-height) + 8px)", width: "100%", padding: mobile ? "10px 20px" : "16px 20px" }}
+                  onClick={() => goToSection("footer")}
+                >
+                  let's talk.
+                </ActionButton>
               </span>
             </div>
           </div>

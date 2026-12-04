@@ -179,6 +179,8 @@ a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible {
 .footer-prompt { max-width: 340px; margin: 18px 0 0; font-size: var(--text-body); line-height: var(--leading-body); opacity: 0.65; }
 .footer-socials { display: grid; grid-template-columns: repeat(var(--footer-contact-cols, 3), minmax(0, 1fr)); row-gap: 8px; margin: 20px 0 0; }
 .footer-socials .action-link { width: 100%; min-width: 0; }
+.footer-resume { width: 100%; min-width: 0; height: var(--control-height); justify-content: space-between; padding: 0 16px; margin-top: 16px; }
+.footer-resume > svg { flex-shrink: 0; }
 .footer-top-action { width: var(--grid-unit); min-width: max-content; }
 .footer-bottom { display: grid; align-items: end; flex-shrink: 0; row-gap: 24px; padding-top: 24px; }
 .footer-brand-button { justify-self: start; min-width: 0; max-width: 100%; padding: 0; border: 0; background: transparent; color: inherit; }

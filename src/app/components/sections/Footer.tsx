@@ -6,7 +6,7 @@ import { ActionButton } from "../ActionButton";
 import { ActionLink } from "../ActionLink";
 import { MaskText } from "../MaskText";
 import { useGridSpec, useMediaQuery } from "../useMediaQuery";
-import { CONTACT_EMAIL, CONTACT_EMAIL_HREF, PROFILE_LINKS } from "../../contact";
+import { CONTACT_EMAIL, CONTACT_EMAIL_HREF, PROFILE_LINKS, RESUME_FILENAME, RESUME_HREF } from "../../contact";
 import { goToSection } from "../navigation";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -72,6 +72,15 @@ export function Footer() {
                 </ActionLink>
               ))}
             </nav>
+            <ActionLink
+              className="footer-resume"
+              href={RESUME_HREF}
+              download={RESUME_FILENAME}
+              variant="outline"
+              aria-label="Download CV in English (PDF)"
+            >
+              Download CV (EN)
+            </ActionLink>
           </div>
         </div>
 
