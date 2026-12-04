@@ -61,6 +61,7 @@ a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible {
 
 .hero-actions { display: grid; align-items: center; width: 100%; row-gap: 8px; }
 .hero-action { display: block; min-width: 0; }
+.hero-action .action-link-label { white-space: nowrap; }
 .grid-pulse { top: -18%; animation: grid-pulse-travel var(--pulse-duration) linear var(--pulse-delay) infinite; }
 @keyframes grid-pulse-travel { to { transform: translateY(655.556%); } }
 @media (prefers-reduced-motion: reduce) {
@@ -179,8 +180,7 @@ a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible {
 .footer-prompt { max-width: 340px; margin: 18px 0 0; font-size: var(--text-body); line-height: var(--leading-body); opacity: 0.65; }
 .footer-socials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 8px; margin: 20px 0 0; }
 .footer-socials .action-link { width: 100%; min-width: 0; }
-.footer-resume { height: var(--control-height); color: var(--action-inverse); }
-.footer-resume::before { opacity: 1; }
+.footer-resume { height: var(--control-height); }
 .footer-resume .action-link-label { white-space: nowrap; }
 .footer-resume > svg { flex-shrink: 0; }
 .footer-top-action { width: var(--grid-unit); min-width: max-content; }

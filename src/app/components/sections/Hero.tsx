@@ -158,6 +158,7 @@ export function Hero({ start = true }: Props) {
                 <ActionLink
                   href={RESUME_HREF}
                   download={RESUME_FILENAME}
+                  showIcon={false}
                   variant="outline"
                   aria-label="Download CV in English (PDF)"
                   style={{ minHeight: mobile ? "var(--control-height)" : "calc(var(--control-height) + 8px)", width: "100%", padding: mobile ? "10px 20px" : "16px 20px" }}
