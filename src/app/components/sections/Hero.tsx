@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ActionButton } from "../ActionButton";
+import { ActionLink } from "../ActionLink";
+import { RESUME_FILENAME, RESUME_HREF } from "../../contact";
 import { MaskParagraph } from "../MaskParagraph";
 import { DotTitle } from "../DotTitle";
 import { useGridSpec, useMediaQuery } from "../useMediaQuery";
@@ -43,11 +45,13 @@ export function Hero({ start = true }: Props) {
       const unit = container.clientWidth / actionCols;
       if (!unit) return;
       container.querySelectorAll<HTMLElement>("[data-hero-action]").forEach((slot) => {
-        const button = slot.querySelector("button");
-        const label = slot.querySelector("[data-action-label]");
+        const button = slot.querySelector("button, a");
+        const label = slot.querySelector("[data-action-label], .action-link-label");
         if (!button || !label) return;
         const css = getComputedStyle(button);
-        const minimum = label.getBoundingClientRect().width + parseFloat(css.paddingLeft) + parseFloat(css.paddingRight) + parseFloat(css.borderLeftWidth) + parseFloat(css.borderRightWidth);
+        const icon = button.querySelector("svg");
+        const iconSpace = icon ? icon.getBoundingClientRect().width + (parseFloat(css.columnGap) || 0) : 0;
+        const minimum = label.getBoundingClientRect().width + iconSpace + parseFloat(css.paddingLeft) + parseFloat(css.paddingRight) + parseFloat(css.borderLeftWidth) + parseFloat(css.borderRightWidth);
         slot.style.gridColumn = `span ${Math.min(actionCols, Math.max(1, Math.ceil((minimum - 0.5) / unit)))}`;
       });
     };
@@ -159,6 +163,17 @@ export function Hero({ start = true }: Props) {
                 >
                   let's talk.
                 </ActionButton>
+              </span>
+              <span data-hero-action className="hero-action" style={{ opacity: 0, visibility: "hidden", transform: "translateY(20px)" }}>
+                <ActionLink
+                  href={RESUME_HREF}
+                  download={RESUME_FILENAME}
+                  variant="outline"
+                  aria-label="Download CV in English (PDF)"
+                  style={{ minHeight: mobile ? "var(--control-height)" : "calc(var(--control-height) + 8px)", width: "100%", padding: mobile ? "10px 20px" : "16px 20px" }}
+                >
+                  Download CV (EN)
+                </ActionLink>
               </span>
             </div>
           </div>
