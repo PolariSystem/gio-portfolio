@@ -177,9 +177,11 @@ a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible {
 .footer-email > span { min-width: 0; overflow-wrap: anywhere; }
 .footer-email > svg { flex-shrink: 0; margin-top: 4px; }
 .footer-prompt { max-width: 340px; margin: 18px 0 0; font-size: var(--text-body); line-height: var(--leading-body); opacity: 0.65; }
-.footer-socials { display: grid; grid-template-columns: repeat(var(--footer-contact-cols, 3), minmax(0, 1fr)); row-gap: 8px; margin: 20px 0 0; }
+.footer-socials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 8px; margin: 20px 0 0; }
 .footer-socials .action-link { width: 100%; min-width: 0; }
-.footer-resume { width: 100%; min-width: 0; height: var(--control-height); justify-content: space-between; padding: 0 16px; margin-top: 16px; }
+.footer-resume { height: var(--control-height); color: var(--action-inverse); }
+.footer-resume::before { opacity: 1; }
+.footer-resume .action-link-label { white-space: nowrap; }
 .footer-resume > svg { flex-shrink: 0; }
 .footer-top-action { width: var(--grid-unit); min-width: max-content; }
 .footer-bottom { display: grid; align-items: end; flex-shrink: 0; row-gap: 24px; padding-top: 24px; }

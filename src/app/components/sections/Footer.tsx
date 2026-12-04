@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BrandMark } from "../BrandMark";
@@ -40,7 +40,7 @@ export function Footer() {
 
   return (
     <section ref={ref} id="footer" data-snap aria-labelledby="contact-heading" className="relative h-screen w-full overflow-hidden text-[#fafafa]">
-      <footer className="footer-content section-scroll relative z-10" style={{ "--footer-contact-cols": compact ? Math.max(1, cols - 2) : Math.max(1, cols - split - 1) } as CSSProperties}>
+      <footer className="footer-content section-scroll relative z-10">
         <div className="footer-kicker font-cond uppercase" data-footer-reveal>
           <span aria-hidden className="footer-square" />
           Roles &amp; collaborations
@@ -65,22 +65,22 @@ export function Footer() {
               </svg>
             </a>
             <p className="footer-prompt">Tell me about the product, the challenge, and the role.</p>
-            <nav className="footer-socials" aria-label="Professional profiles and direct message">
+            <nav className="footer-socials" aria-label="Professional profiles, direct message, and CV">
               {PROFILE_LINKS.map((link) => (
                 <ActionLink key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" aria-label={`${link.label} (opens in a new tab)`}>
                   {link.label}
                 </ActionLink>
               ))}
+              <ActionLink
+                className="footer-resume"
+                href={RESUME_HREF}
+                download={RESUME_FILENAME}
+                variant="outline"
+                aria-label="Download CV in English (PDF)"
+              >
+                Download CV
+              </ActionLink>
             </nav>
-            <ActionLink
-              className="footer-resume"
-              href={RESUME_HREF}
-              download={RESUME_FILENAME}
-              variant="outline"
-              aria-label="Download CV in English (PDF)"
-            >
-              Download CV (EN)
-            </ActionLink>
           </div>
         </div>
 
